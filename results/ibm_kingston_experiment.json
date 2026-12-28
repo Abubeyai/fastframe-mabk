@@ -1,0 +1,1433 @@
+{
+  "timestamp_utc": "2026-12-27T21:13:33.928202+00:00",
+  "backend": "ibm_fez",
+  "processor": {
+    "family": "Heron",
+    "revision": "2"
+  },
+  "instruction_specs": {
+    "cz": {
+      "median_duration_ns": 68.0,
+      "median_error": 0.002485
+    },
+    "sx": {
+      "median_duration_ns": 24.0,
+      "median_error": 0.00033
+    },
+    "xslow": {
+      "median_duration_ns": 1000.0,
+      "median_error": 0.00033
+    },
+    "measure": {
+      "median_duration_ns": 1660.0,
+      "median_error": 0.010437
+    },
+    "measure_2": {
+      "median_duration_ns": 1340.0,
+      "median_error": 0.014343
+    },
+    "reset": {
+      "median_duration_ns": 1684.0,
+      "median_error": null
+    },
+    "reset_2": {
+      "median_duration_ns": 1364.0,
+      "median_error": null
+    }
+  },
+  "jobs": {
+    "unitary_n5": {
+      "job_id": "dconubcs3rfc73bi5f2g",
+      "status": "DONE",
+      "elapsed_wall_s": 22.56,
+      "n_pubs": 25,
+      "shots": 12800,
+      "metrics": {
+        "caller": "qiskit",
+        "qiskit_version": "qiskit_ibm_runtime-0.53.0,qiskit-2.6.3*",
+        "timestamps": {
+          "created": "2026-12-27T21:12:13.44679Z",
+          "finished": "2026-12-27T21:12:35.124428Z",
+          "running": "2026-12-27T21:12:14.943613Z"
+        },
+        "usage": {
+          "qpu_charge_time_seconds": 6,
+          "value": 0.091152,
+          "unit": "resource_units",
+          "status": "pending",
+          "details": [
+            {
+              "value": 0.091152,
+              "unit": "resource_units",
+              "metric": {
+                "id": "caffe3ca-729c-5750-8777-df63bbf8bfd9",
+                "value": 6
+              }
+            }
+          ]
+        },
+        "circuits_execution_time_ns": 3319010304
+      }
+    },
+    "dyn_n5": {
+      "job_id": "dconuh4s3rfc73bi5f80",
+      "status": "DONE",
+      "elapsed_wall_s": 30.42,
+      "n_pubs": 109,
+      "shots": 55808,
+      "metrics": {
+        "caller": "qiskit",
+        "qiskit_version": "qiskit_ibm_runtime-0.53.0,qiskit-2.6.3*",
+        "timestamps": {
+          "created": "2026-12-27T21:12:36.24298Z",
+          "finished": "2026-12-27T21:13:05.407751Z",
+          "running": "2026-12-27T21:12:37.426809Z"
+        },
+        "usage": {
+          "qpu_charge_time_seconds": 17,
+          "value": 0.280968,
+          "unit": "resource_units",
+          "status": "pending",
+          "details": [
+            {
+              "value": 0.280968,
+              "unit": "resource_units",
+              "metric": {
+                "id": "caffe3ca-729c-5750-8777-df63bbf8bfd9",
+                "value": 17
+              }
+            }
+          ]
+        },
+        "circuits_execution_time_ns": 14539710976
+      }
+    },
+    "unitary_n9": {
+      "job_id": "dconuom3bgfs73e0c2d0",
+      "status": "DONE",
+      "elapsed_wall_s": 6.3,
+      "n_pubs": 4,
+      "shots": 2048,
+      "metrics": {
+        "caller": "qiskit",
+        "qiskit_version": "qiskit_ibm_runtime-0.53.0,qiskit-2.6.3*",
+        "timestamps": {
+          "created": "2026-12-27T21:13:06.740947Z",
+          "finished": "2026-12-27T21:13:12.542811Z",
+          "running": "2026-12-27T21:13:07.830134Z"
+        },
+        "usage": {
+          "qpu_charge_time_seconds": 3,
+          "value": 0.043993,
+          "unit": "resource_units",
+          "status": "pending",
+          "details": [
+            {
+              "value": 0.043993,
+              "unit": "resource_units",
+              "metric": {
+                "id": "caffe3ca-729c-5750-8777-df63bbf8bfd9",
+                "value": 3
+              }
+            }
+          ]
+        },
+        "circuits_execution_time_ns": 531495424
+      }
+    },
+    "dyn_n9": {
+      "job_id": "dconuqe3bgfs73e0c2gg",
+      "status": "DONE",
+      "elapsed_wall_s": 6.87,
+      "n_pubs": 8,
+      "shots": 4096,
+      "metrics": {
+        "caller": "qiskit",
+        "qiskit_version": "qiskit_ibm_runtime-0.53.0,qiskit-2.6.3*",
+        "timestamps": {
+          "created": "2026-12-27T21:13:13.165266Z",
+          "finished": "2026-12-27T21:13:19.255748Z",
+          "running": "2026-12-27T21:13:14.182819Z"
+        },
+        "usage": {
+          "qpu_charge_time_seconds": 4,
+          "value": 0.053046,
+          "unit": "resource_units",
+          "status": "pending",
+          "details": [
+            {
+              "value": 0.053046,
+              "unit": "resource_units",
+              "metric": {
+                "id": "caffe3ca-729c-5750-8777-df63bbf8bfd9",
+                "value": 4
+              }
+            }
+          ]
+        },
+        "circuits_execution_time_ns": 1066672384
+      }
+    },
+    "unitary_n13": {
+      "job_id": "dconus4f4m3s73cm4k10",
+      "status": "DONE",
+      "elapsed_wall_s": 6.27,
+      "n_pubs": 4,
+      "shots": 2048,
+      "metrics": {
+        "caller": "qiskit",
+        "qiskit_version": "qiskit_ibm_runtime-0.53.0,qiskit-2.6.3*",
+        "timestamps": {
+          "created": "2026-12-27T21:13:20.075518Z",
+          "finished": "2026-12-27T21:13:25.427721Z",
+          "running": "2026-12-27T21:13:21.166206Z"
+        },
+        "usage": {
+          "qpu_charge_time_seconds": 3,
+          "value": 0.044006,
+          "unit": "resource_units",
+          "status": "pending",
+          "details": [
+            {
+              "value": 0.044006,
+              "unit": "resource_units",
+              "metric": {
+                "id": "caffe3ca-729c-5750-8777-df63bbf8bfd9",
+                "value": 3
+              }
+            }
+          ]
+        },
+        "circuits_execution_time_ns": 532248576
+      }
+    },
+    "dyn_n13": {
+      "job_id": "dconutks3rfc73bi5fv0",
+      "status": "DONE",
+      "elapsed_wall_s": 6.83,
+      "n_pubs": 8,
+      "shots": 4096,
+      "metrics": {
+        "caller": "qiskit",
+        "qiskit_version": "qiskit_ibm_runtime-0.53.0,qiskit-2.6.3*",
+        "timestamps": {
+          "created": "2026-12-27T21:13:26.420217Z",
+          "finished": "2026-12-27T21:13:32.491249Z",
+          "running": "2026-12-27T21:13:27.387635Z"
+        },
+        "usage": {
+          "qpu_charge_time_seconds": 4,
+          "value": 0.05305,
+          "unit": "resource_units",
+          "status": "pending",
+          "details": [
+            {
+              "value": 0.05305,
+              "unit": "resource_units",
+              "metric": {
+                "id": "caffe3ca-729c-5750-8777-df63bbf8bfd9",
+                "value": 4
+              }
+            }
+          ]
+        },
+        "circuits_execution_time_ns": 1066930176
+      }
+    }
+  },
+  "usage_before": {
+    "instance_id": "crn:v1:bluemix:public:quantum-computing:us-east:a/10324dd2bfb247edaccfbca5953da217:70f8a43f-eacd-4651-9e21-4c0e10bb9a5d::",
+    "plan_id": "850b21a7-71de-4e53-9441-1abdd202f35d",
+    "usage_consumed_seconds": 12,
+    "usage_consumed_ru": 0.141232,
+    "usage_period": {
+      "start_time": "2026-11-29T21:12:09.383Z",
+      "end_time": "2026-12-27T21:12:09.383Z"
+    },
+    "usage_limit_seconds": 600,
+    "usage_limit_ru": 10,
+    "usage_limit_reached": false,
+    "usage_remaining_seconds": 588,
+    "usage_remaining_ru": 9.858768
+  },
+  "usage_after": {
+    "instance_id": "crn:v1:bluemix:public:quantum-computing:us-east:a/10324dd2bfb247edaccfbca5953da217:70f8a43f-eacd-4651-9e21-4c0e10bb9a5d::",
+    "plan_id": "850b21a7-71de-4e53-9441-1abdd202f35d",
+    "usage_consumed_seconds": 49,
+    "usage_consumed_ru": 0.707447,
+    "usage_period": {
+      "start_time": "2026-11-29T21:13:33.057Z",
+      "end_time": "2026-12-27T21:13:33.057Z"
+    },
+    "usage_limit_seconds": 600,
+    "usage_limit_ru": 10,
+    "usage_limit_reached": false,
+    "usage_remaining_seconds": 551,
+    "usage_remaining_ru": 9.292553
+  },
+  "qpu_seconds_consumed_delta": 37,
+  "chains": {
+    "5": {
+      "n_data": 5,
+      "chain": [
+        123,
+        136,
+        143,
+        144,
+        145,
+        146,
+        147,
+        137,
+        127
+      ],
+      "data_qubits": [
+        123,
+        143,
+        145,
+        147,
+        127
+      ],
+      "ancilla_qubits": [
+        136,
+        144,
+        146,
+        137
+      ],
+      "cost": 0.11263975655157474,
+      "cz_mean": 0.004088683411663848,
+      "cz_max": 0.009299567827398436,
+      "m1_data_mean": 0.0073974609375,
+      "m2_anc_mean": 0.007080078125,
+      "m1_anc_mean": 0.006103515625,
+      "sx_mean": 0.00026840453564043926
+    },
+    "9": {
+      "n_data": 9,
+      "chain": [
+        123,
+        136,
+        143,
+        144,
+        145,
+        146,
+        147,
+        137,
+        127,
+        128,
+        129,
+        118,
+        109,
+        110,
+        111,
+        98,
+        91
+      ],
+      "data_qubits": [
+        123,
+        143,
+        145,
+        147,
+        127,
+        129,
+        109,
+        111,
+        91
+      ],
+      "ancilla_qubits": [
+        136,
+        144,
+        146,
+        137,
+        128,
+        118,
+        110,
+        98
+      ],
+      "cost": 0.24334897126980048,
+      "cz_mean": 0.003307667283357482,
+      "cz_max": 0.009299567827398436,
+      "m1_data_mean": 0.010064019097222222,
+      "m2_anc_mean": 0.0079193115234375,
+      "m1_anc_mean": 0.0079345703125,
+      "sx_mean": 0.00027984408374004486
+    },
+    "13": {
+      "n_data": 13,
+      "chain": [
+        95,
+        94,
+        93,
+        92,
+        91,
+        98,
+        111,
+        110,
+        109,
+        108,
+        107,
+        97,
+        87,
+        88,
+        89,
+        78,
+        69,
+        70,
+        71,
+        58,
+        51,
+        50,
+        49,
+        48,
+        47
+      ],
+      "data_qubits": [
+        95,
+        93,
+        91,
+        111,
+        109,
+        107,
+        87,
+        89,
+        69,
+        71,
+        51,
+        49,
+        47
+      ],
+      "ancilla_qubits": [
+        94,
+        92,
+        98,
+        110,
+        108,
+        97,
+        88,
+        78,
+        70,
+        58,
+        50,
+        48
+      ],
+      "cost": 0.39245995808555,
+      "cz_mean": 0.002559735303245811,
+      "cz_max": 0.004496212189059018,
+      "m1_data_mean": 0.015390249399038462,
+      "m2_anc_mean": 0.007100423177083333,
+      "m1_anc_mean": 0.006083170572916667,
+      "sx_mean": 0.00036995868230602877
+    }
+  },
+  "suite_a_mermin5": {
+    "unitary_chain_swap": {
+      "depth": 36,
+      "cz_depth": 8,
+      "cz_count": 12,
+      "p0": 0.48046875,
+      "p1": 0.3515625,
+      "population_ghz": 0.83203125,
+      "population_se": 0.01652148512540266,
+      "zz_mean": 0.8876953125,
+      "M5": 11.640625,
+      "M5_se": 0.12118084144497837,
+      "F_GHZ5": 0.77978515625,
+      "F_GHZ5_se": 0.009087380761609821,
+      "sigma_above_LHV_4": 63.051427180171814,
+      "sigma_above_pauli_bisep_8": 30.042909065398838,
+      "sigma_above_DI_bisep_11p31": 2.697757311444927,
+      "m5_terms": {
+        "XXXXX": {
+          "shots": 512,
+          "expectation": 0.74609375,
+          "se": 0.029426288875331993,
+          "sign": 1
+        },
+        "XXXYY": {
+          "shots": 512,
+          "expectation": -0.72265625,
+          "se": 0.03054734876026278,
+          "sign": -1
+        },
+        "XXYXY": {
+          "shots": 512,
+          "expectation": -0.75,
+          "se": 0.029231698334171417,
+          "sign": -1
+        },
+        "XXYYX": {
+          "shots": 512,
+          "expectation": -0.7421875,
+          "se": 0.029618594865459084,
+          "sign": -1
+        },
+        "XYXXY": {
+          "shots": 512,
+          "expectation": -0.7421875,
+          "se": 0.029618594865459084,
+          "sign": -1
+        },
+        "XYXYX": {
+          "shots": 512,
+          "expectation": -0.73828125,
+          "se": 0.029808660519874686,
+          "sign": -1
+        },
+        "XYYXX": {
+          "shots": 512,
+          "expectation": -0.7578125,
+          "se": 0.028835478054242473,
+          "sign": -1
+        },
+        "XYYYY": {
+          "shots": 512,
+          "expectation": 0.6953125,
+          "se": 0.03176268592969212,
+          "sign": 1
+        },
+        "YXXXY": {
+          "shots": 512,
+          "expectation": -0.6875,
+          "se": 0.032093118603818326,
+          "sign": -1
+        },
+        "YXXYX": {
+          "shots": 512,
+          "expectation": -0.78125,
+          "se": 0.027586810335596748,
+          "sign": -1
+        },
+        "YXYXX": {
+          "shots": 512,
+          "expectation": -0.7265625,
+          "se": 0.030365833673312723,
+          "sign": -1
+        },
+        "YXYYY": {
+          "shots": 512,
+          "expectation": 0.6953125,
+          "se": 0.03176268592969212,
+          "sign": 1
+        },
+        "YYXXX": {
+          "shots": 512,
+          "expectation": -0.71484375,
+          "se": 0.030904288141914413,
+          "sign": -1
+        },
+        "YYXYY": {
+          "shots": 512,
+          "expectation": 0.671875,
+          "se": 0.03273305812909057,
+          "sign": 1
+        },
+        "YYYXY": {
+          "shots": 512,
+          "expectation": 0.7421875,
+          "se": 0.029618594865459084,
+          "sign": 1
+        },
+        "YYYYX": {
+          "shots": 512,
+          "expectation": 0.7265625,
+          "se": 0.030365833673312723,
+          "sign": 1
+        }
+      }
+    },
+    "dyn_std_pf": {
+      "depth": 13,
+      "cz_depth": 2,
+      "cz_count": 8,
+      "p0": 0.404296875,
+      "p1": 0.375,
+      "population_ghz": 0.779296875,
+      "population_se": 0.018328238523478046,
+      "zz_mean": 0.83984375,
+      "M5": 8.20703125,
+      "M5_se": 0.1515813481517372,
+      "F_GHZ5": 0.6461181640625,
+      "F_GHZ5_se": 0.010315981084580242,
+      "sigma_above_LHV_4": 27.754280465883195,
+      "sigma_above_pauli_bisep_8": 1.3658095308187646,
+      "sigma_above_DI_bisep_11p31": -20.495115572365073,
+      "m5_terms": {
+        "XXXXX": {
+          "shots": 512,
+          "expectation": 0.5703125,
+          "se": 0.03630232356177614,
+          "sign": 1
+        },
+        "XXXYY": {
+          "shots": 512,
+          "expectation": -0.55078125,
+          "se": 0.036886651089658835,
+          "sign": -1
+        },
+        "XXYXY": {
+          "shots": 512,
+          "expectation": -0.53125,
+          "se": 0.037441971704454714,
+          "sign": -1
+        },
+        "XXYYX": {
+          "shots": 512,
+          "expectation": -0.4765625,
+          "se": 0.03885289221643021,
+          "sign": -1
+        },
+        "XYXXY": {
+          "shots": 512,
+          "expectation": -0.4453125,
+          "se": 0.03957036793169242,
+          "sign": -1
+        },
+        "XYXYX": {
+          "shots": 512,
+          "expectation": -0.4921875,
+          "se": 0.03847055146177332,
+          "sign": -1
+        },
+        "XYYXX": {
+          "shots": 512,
+          "expectation": -0.51171875,
+          "se": 0.037969558142079564,
+          "sign": -1
+        },
+        "XYYYY": {
+          "shots": 512,
+          "expectation": 0.44921875,
+          "se": 0.03948403837530717,
+          "sign": 1
+        },
+        "YXXXY": {
+          "shots": 512,
+          "expectation": -0.4765625,
+          "se": 0.03885289221643021,
+          "sign": -1
+        },
+        "YXXYX": {
+          "shots": 512,
+          "expectation": -0.5859375,
+          "se": 0.03581302481328344,
+          "sign": -1
+        },
+        "YXYXX": {
+          "shots": 512,
+          "expectation": -0.4921875,
+          "se": 0.03847055146177332,
+          "sign": -1
+        },
+        "YXYYY": {
+          "shots": 512,
+          "expectation": 0.51953125,
+          "se": 0.03776177590214816,
+          "sign": 1
+        },
+        "YYXXX": {
+          "shots": 512,
+          "expectation": -0.54296875,
+          "se": 0.03711218572311983,
+          "sign": -1
+        },
+        "YYXYY": {
+          "shots": 512,
+          "expectation": 0.54296875,
+          "se": 0.03711218572311983,
+          "sign": 1
+        },
+        "YYYXY": {
+          "shots": 512,
+          "expectation": 0.5390625,
+          "se": 0.0372232396823373,
+          "sign": 1
+        },
+        "YYYYX": {
+          "shots": 512,
+          "expectation": 0.48046875,
+          "se": 0.038758814024639064,
+          "sign": 1
+        }
+      }
+    },
+    "dyn_std_ff": {
+      "depth": 17,
+      "cz_depth": 2,
+      "cz_count": 8,
+      "p0": 0.421875,
+      "p1": 0.30078125,
+      "population_ghz": 0.72265625,
+      "population_se": 0.01978518396584621,
+      "zz_mean": 0.7841796875,
+      "M5": 7.10546875,
+      "M5_se": 0.15820303080991602,
+      "F_GHZ5": 0.5833740234375,
+      "F_GHZ5_se": 0.011059158045935172,
+      "sigma_above_LHV_4": 19.629641316614727,
+      "sigma_above_pauli_bisep_8": -5.6543243540940535,
+      "sigma_above_DI_bisep_11p31": -26.600247336860708,
+      "m5_terms": {
+        "XXXXX": {
+          "shots": 512,
+          "expectation": 0.45703125,
+          "se": 0.03930853608104528,
+          "sign": 1
+        },
+        "XXXYY": {
+          "shots": 512,
+          "expectation": -0.421875,
+          "se": 0.040068824685407504,
+          "sign": -1
+        },
+        "XXYXY": {
+          "shots": 512,
+          "expectation": -0.4375,
+          "se": 0.039740214744874616,
+          "sign": -1
+        },
+        "XXYYX": {
+          "shots": 512,
+          "expectation": -0.47265625,
+          "se": 0.038945977942808845,
+          "sign": -1
+        },
+        "XYXXY": {
+          "shots": 512,
+          "expectation": -0.41015625,
+          "se": 0.04030576132112702,
+          "sign": -1
+        },
+        "XYXYX": {
+          "shots": 512,
+          "expectation": -0.48828125,
+          "se": 0.03856765111712484,
+          "sign": -1
+        },
+        "XYYXX": {
+          "shots": 512,
+          "expectation": -0.49609375,
+          "se": 0.038372429454086726,
+          "sign": -1
+        },
+        "XYYYY": {
+          "shots": 512,
+          "expectation": 0.39453125,
+          "se": 0.04060925398629135,
+          "sign": 1
+        },
+        "YXXXY": {
+          "shots": 512,
+          "expectation": -0.52734375,
+          "se": 0.03754966943242314,
+          "sign": -1
+        },
+        "YXXYX": {
+          "shots": 512,
+          "expectation": -0.41796875,
+          "se": 0.04014870123656899,
+          "sign": -1
+        },
+        "YXYXX": {
+          "shots": 512,
+          "expectation": -0.37890625,
+          "se": 0.04089883798660024,
+          "sign": -1
+        },
+        "YXYYY": {
+          "shots": 512,
+          "expectation": 0.46484375,
+          "se": 0.03912920025591945,
+          "sign": 1
+        },
+        "YYXXX": {
+          "shots": 512,
+          "expectation": -0.3671875,
+          "se": 0.04110707578242855,
+          "sign": -1
+        },
+        "YYXYY": {
+          "shots": 512,
+          "expectation": 0.42578125,
+          "se": 0.03998804330936676,
+          "sign": 1
+        },
+        "YYYXY": {
+          "shots": 512,
+          "expectation": 0.46484375,
+          "se": 0.03912920025591945,
+          "sign": 1
+        },
+        "YYYYX": {
+          "shots": 512,
+          "expectation": 0.48046875,
+          "se": 0.038758814024639064,
+          "sign": 1
+        }
+      }
+    },
+    "dyn_fast_pf": {
+      "depth": 13,
+      "cz_depth": 2,
+      "cz_count": 8,
+      "p0": 0.41796875,
+      "p1": 0.34765625,
+      "population_ghz": 0.765625,
+      "population_se": 0.018720985852227357,
+      "zz_mean": 0.82421875,
+      "M5": 9.03515625,
+      "M5_se": 0.1455998481673717,
+      "F_GHZ5": 0.6651611328125,
+      "F_GHZ5_se": 0.010407751180848007,
+      "sigma_above_LHV_4": 34.58215316414291,
+      "sigma_above_pauli_bisep_8": 7.109597043054981,
+      "sigma_above_DI_bisep_11p31": -15.64941363376624,
+      "m5_terms": {
+        "XXXXX": {
+          "shots": 512,
+          "expectation": 0.59375,
+          "se": 0.035560823156314696,
+          "sign": 1
+        },
+        "XXXYY": {
+          "shots": 512,
+          "expectation": -0.49609375,
+          "se": 0.038372429454086726,
+          "sign": -1
+        },
+        "XXYXY": {
+          "shots": 512,
+          "expectation": -0.64453125,
+          "se": 0.03378989158010122,
+          "sign": -1
+        },
+        "XXYYX": {
+          "shots": 512,
+          "expectation": -0.49609375,
+          "se": 0.038372429454086726,
+          "sign": -1
+        },
+        "XYXXY": {
+          "shots": 512,
+          "expectation": -0.50390625,
+          "se": 0.038173086764713725,
+          "sign": -1
+        },
+        "XYXYX": {
+          "shots": 512,
+          "expectation": -0.60546875,
+          "se": 0.03517277647038431,
+          "sign": -1
+        },
+        "XYYXX": {
+          "shots": 512,
+          "expectation": -0.58984375,
+          "se": 0.03568756432201782,
+          "sign": -1
+        },
+        "XYYYY": {
+          "shots": 512,
+          "expectation": 0.6015625,
+          "se": 0.03530344349002542,
+          "sign": 1
+        },
+        "YXXXY": {
+          "shots": 512,
+          "expectation": -0.60546875,
+          "se": 0.03517277647038431,
+          "sign": -1
+        },
+        "YXXYX": {
+          "shots": 512,
+          "expectation": -0.53125,
+          "se": 0.037441971704454714,
+          "sign": -1
+        },
+        "YXYXX": {
+          "shots": 512,
+          "expectation": -0.4609375,
+          "se": 0.03921935062024524,
+          "sign": -1
+        },
+        "YXYYY": {
+          "shots": 512,
+          "expectation": 0.6171875,
+          "se": 0.03477268790176529,
+          "sign": 1
+        },
+        "YYXXX": {
+          "shots": 512,
+          "expectation": -0.60546875,
+          "se": 0.03517277647038431,
+          "sign": -1
+        },
+        "YYXYY": {
+          "shots": 512,
+          "expectation": 0.5703125,
+          "se": 0.03630232356177614,
+          "sign": 1
+        },
+        "YYYXY": {
+          "shots": 512,
+          "expectation": 0.52734375,
+          "se": 0.03754966943242314,
+          "sign": 1
+        },
+        "YYYYX": {
+          "shots": 512,
+          "expectation": 0.5859375,
+          "se": 0.03581302481328344,
+          "sign": 1
+        }
+      }
+    },
+    "dyn_fast_xslow_pf": {
+      "depth": 13,
+      "cz_depth": 2,
+      "cz_count": 8,
+      "p0": 0.390625,
+      "p1": 0.3515625,
+      "population_ghz": 0.7421875,
+      "population_se": 0.019331868061356595,
+      "zz_mean": 0.8037109375,
+      "M5": 9.1171875,
+      "M5_se": 0.1451113631669978,
+      "F_GHZ5": 0.656005859375,
+      "F_GHZ5_se": 0.01067679997733016,
+      "sigma_above_LHV_4": 35.263864857440645,
+      "sigma_above_pauli_bisep_8": 7.6988285108610865,
+      "sigma_above_DI_bisep_11p31": -15.136795293260043,
+      "m5_terms": {
+        "XXXXX": {
+          "shots": 512,
+          "expectation": 0.60546875,
+          "se": 0.03517277647038431,
+          "sign": 1
+        },
+        "XXXYY": {
+          "shots": 512,
+          "expectation": -0.65234375,
+          "se": 0.033495791242028686,
+          "sign": -1
+        },
+        "XXYXY": {
+          "shots": 512,
+          "expectation": -0.61328125,
+          "se": 0.034907414047243575,
+          "sign": -1
+        },
+        "XXYYX": {
+          "shots": 512,
+          "expectation": -0.5390625,
+          "se": 0.0372232396823373,
+          "sign": -1
+        },
+        "XYXXY": {
+          "shots": 512,
+          "expectation": -0.61328125,
+          "se": 0.034907414047243575,
+          "sign": -1
+        },
+        "XYXYX": {
+          "shots": 512,
+          "expectation": -0.5703125,
+          "se": 0.03630232356177614,
+          "sign": -1
+        },
+        "XYYXX": {
+          "shots": 512,
+          "expectation": -0.56640625,
+          "se": 0.03642157563586049,
+          "sign": -1
+        },
+        "XYYYY": {
+          "shots": 512,
+          "expectation": 0.53125,
+          "se": 0.037441971704454714,
+          "sign": 1
+        },
+        "YXXXY": {
+          "shots": 512,
+          "expectation": -0.54296875,
+          "se": 0.03711218572311983,
+          "sign": -1
+        },
+        "YXXYX": {
+          "shots": 512,
+          "expectation": -0.59765625,
+          "se": 0.035432787573467045,
+          "sign": -1
+        },
+        "YXYXX": {
+          "shots": 512,
+          "expectation": -0.55078125,
+          "se": 0.036886651089658835,
+          "sign": -1
+        },
+        "YXYYY": {
+          "shots": 512,
+          "expectation": 0.50390625,
+          "se": 0.038173086764713725,
+          "sign": 1
+        },
+        "YYXXX": {
+          "shots": 512,
+          "expectation": -0.59375,
+          "se": 0.035560823156314696,
+          "sign": -1
+        },
+        "YYXYY": {
+          "shots": 512,
+          "expectation": 0.5625,
+          "se": 0.03653962291771427,
+          "sign": 1
+        },
+        "YYYXY": {
+          "shots": 512,
+          "expectation": 0.52734375,
+          "se": 0.03754966943242314,
+          "sign": 1
+        },
+        "YYYYX": {
+          "shots": 512,
+          "expectation": 0.546875,
+          "se": 0.03699999298920436,
+          "sign": 1
+        }
+      }
+    },
+    "dyn_fast_xslow_ff": {
+      "depth": 17,
+      "cz_depth": 2,
+      "cz_count": 8,
+      "p0": 0.396484375,
+      "p1": 0.345703125,
+      "population_ghz": 0.7421875,
+      "population_se": 0.019331868061356595,
+      "zz_mean": 0.8046875,
+      "M5": 8.1171875,
+      "M5_se": 0.1522243716713901,
+      "F_GHZ5": 0.624755859375,
+      "F_GHZ5_se": 0.010773088702322554,
+      "sigma_above_LHV_4": 27.0468352392865,
+      "sigma_above_pauli_bisep_8": 0.7698340200935437,
+      "sigma_above_DI_bisep_11p31": -20.998746546874617,
+      "m5_terms": {
+        "XXXXX": {
+          "shots": 512,
+          "expectation": 0.51953125,
+          "se": 0.03776177590214816,
+          "sign": 1
+        },
+        "XXXYY": {
+          "shots": 512,
+          "expectation": -0.4921875,
+          "se": 0.03847055146177332,
+          "sign": -1
+        },
+        "XXYXY": {
+          "shots": 512,
+          "expectation": -0.53515625,
+          "se": 0.03733316502930533,
+          "sign": -1
+        },
+        "XXYYX": {
+          "shots": 512,
+          "expectation": -0.49609375,
+          "se": 0.038372429454086726,
+          "sign": -1
+        },
+        "XYXXY": {
+          "shots": 512,
+          "expectation": -0.49609375,
+          "se": 0.038372429454086726,
+          "sign": -1
+        },
+        "XYXYX": {
+          "shots": 512,
+          "expectation": -0.5703125,
+          "se": 0.03630232356177614,
+          "sign": -1
+        },
+        "XYYXX": {
+          "shots": 512,
+          "expectation": -0.453125,
+          "se": 0.03939676319129748,
+          "sign": -1
+        },
+        "XYYYY": {
+          "shots": 512,
+          "expectation": 0.5234375,
+          "se": 0.03765626772804951,
+          "sign": 1
+        },
+        "YXXXY": {
+          "shots": 512,
+          "expectation": -0.4921875,
+          "se": 0.03847055146177332,
+          "sign": -1
+        },
+        "YXXYX": {
+          "shots": 512,
+          "expectation": -0.48046875,
+          "se": 0.038758814024639064,
+          "sign": -1
+        },
+        "YXYXX": {
+          "shots": 512,
+          "expectation": -0.53125,
+          "se": 0.037441971704454714,
+          "sign": -1
+        },
+        "YXYYY": {
+          "shots": 512,
+          "expectation": 0.49609375,
+          "se": 0.038372429454086726,
+          "sign": 1
+        },
+        "YYXXX": {
+          "shots": 512,
+          "expectation": -0.55078125,
+          "se": 0.036886651089658835,
+          "sign": -1
+        },
+        "YYXYY": {
+          "shots": 512,
+          "expectation": 0.53515625,
+          "se": 0.03733316502930533,
+          "sign": 1
+        },
+        "YYYXY": {
+          "shots": 512,
+          "expectation": 0.5078125,
+          "se": 0.038071849858497146,
+          "sign": 1
+        },
+        "YYYYX": {
+          "shots": 512,
+          "expectation": 0.4375,
+          "se": 0.039740214744874616,
+          "sign": 1
+        }
+      }
+    }
+  },
+  "suite_b_scaling": {
+    "N9_unitary_chain_swap": {
+      "n_data": 9,
+      "mode": "unitary_chain_swap",
+      "depth": 49,
+      "cz_depth": 12,
+      "cz_count": 24,
+      "population_ghz": 0.6865234375,
+      "population_se": 0.014497070261106302,
+      "zz_mean": 0.870361328125,
+      "x_parity": 0.494140625,
+      "x_parity_se": 0.027168187154938243,
+      "f_est": 0.59033203125,
+      "f_est_se": 0.015397040620206892
+    },
+    "N9_dyn_std_pf": {
+      "n_data": 9,
+      "mode": "dyn_std_pf",
+      "depth": 10,
+      "cz_depth": 2,
+      "cz_count": 16,
+      "population_ghz": 0.609375,
+      "population_se": 0.02156191617755822,
+      "zz_mean": 0.83984375,
+      "x_parity": 0.34765625,
+      "x_parity_se": 0.04143743240558065,
+      "f_est": 0.478515625,
+      "f_est_se": 0.02335581851281984
+    },
+    "N9_dyn_fast_pf": {
+      "n_data": 9,
+      "mode": "dyn_fast_pf",
+      "depth": 10,
+      "cz_depth": 2,
+      "cz_count": 16,
+      "population_ghz": 0.671875,
+      "population_se": 0.020750516953980253,
+      "zz_mean": 0.8681640625,
+      "x_parity": 0.390625,
+      "x_parity_se": 0.04068294207801406,
+      "f_est": 0.53125,
+      "f_est_se": 0.022834654201347504
+    },
+    "N9_dyn_fast_xslow_pf": {
+      "n_data": 9,
+      "mode": "dyn_fast_xslow_pf",
+      "depth": 10,
+      "cz_depth": 2,
+      "cz_count": 16,
+      "population_ghz": 0.572265625,
+      "population_se": 0.021865072722559404,
+      "zz_mean": 0.80224609375,
+      "x_parity": 0.375,
+      "x_parity_se": 0.040969095631646545,
+      "f_est": 0.4736328125,
+      "f_est_se": 0.023219324936557754
+    },
+    "N9_dyn_fast_xslow_ff": {
+      "n_data": 9,
+      "mode": "dyn_fast_xslow_ff",
+      "depth": 18,
+      "cz_depth": 2,
+      "cz_count": 16,
+      "population_ghz": 0.5234375,
+      "population_se": 0.02207279697714005,
+      "zz_mean": 0.7626953125,
+      "x_parity": 0.265625,
+      "x_parity_se": 0.0426065612468232,
+      "f_est": 0.39453125,
+      "f_est_se": 0.023992329126584083
+    },
+    "N13_unitary_chain_swap": {
+      "n_data": 13,
+      "mode": "unitary_chain_swap",
+      "depth": 65,
+      "cz_depth": 16,
+      "cz_count": 36,
+      "population_ghz": 0.54296875,
+      "population_se": 0.015567195781371302,
+      "zz_mean": 0.8631184895833334,
+      "x_parity": 0.2578125,
+      "x_parity_se": 0.030193592728252786,
+      "f_est": 0.400390625,
+      "f_est_se": 0.01698521876761633
+    },
+    "N13_dyn_std_pf": {
+      "n_data": 13,
+      "mode": "dyn_std_pf",
+      "depth": 10,
+      "cz_depth": 2,
+      "cz_count": 24,
+      "population_ghz": 0.533203125,
+      "population_se": 0.02204831132326213,
+      "zz_mean": 0.861328125,
+      "x_parity": 0.20703125,
+      "x_parity_se": 0.04323667744419041,
+      "f_est": 0.3701171875,
+      "f_est_se": 0.024266944124778325
+    },
+    "N13_dyn_fast_pf": {
+      "n_data": 13,
+      "mode": "dyn_fast_pf",
+      "depth": 10,
+      "cz_depth": 2,
+      "cz_count": 24,
+      "population_ghz": 0.58203125,
+      "population_se": 0.021797670192638164,
+      "zz_mean": 0.87109375,
+      "x_parity": 0.2421875,
+      "x_parity_se": 0.04287848962757083,
+      "f_est": 0.412109375,
+      "f_est_se": 0.02405048491490725
+    },
+    "N13_dyn_fast_xslow_pf": {
+      "n_data": 13,
+      "mode": "dyn_fast_xslow_pf",
+      "depth": 10,
+      "cz_depth": 2,
+      "cz_count": 24,
+      "population_ghz": 0.455078125,
+      "population_se": 0.022007723482092085,
+      "zz_mean": 0.8157552083333334,
+      "x_parity": 0.234375,
+      "x_parity_se": 0.04296320099113073,
+      "f_est": 0.3447265625,
+      "f_est_se": 0.02413595104956776
+    },
+    "N13_dyn_fast_xslow_ff": {
+      "n_data": 13,
+      "mode": "dyn_fast_xslow_ff",
+      "depth": 22,
+      "cz_depth": 2,
+      "cz_count": 24,
+      "population_ghz": 0.3515625,
+      "population_se": 0.021100869566730372,
+      "zz_mean": 0.7503255208333334,
+      "x_parity": 0.11328125,
+      "x_parity_se": 0.043909694224304824,
+      "f_est": 0.232421875,
+      "f_est_se": 0.024358304247956777
+    }
+  },
+  "suite_c_chsh": {
+    "dyn_fast_xslow_pf": {
+      "correlators": {
+        "E00": 0.5506519558676028,
+        "E01": 0.461465271170314,
+        "E10": 0.45861733203505356,
+        "E11": -0.4730656219392752
+      },
+      "correlator_ses": {
+        "E00": 0.01869330175064356,
+        "E01": 0.019350168517297612,
+        "E10": 0.019607518761808405,
+        "E11": 0.019496715077030546
+      },
+      "counts_per_setting": [
+        1994,
+        2102,
+        2054,
+        2042
+      ],
+      "total_shots": 8192,
+      "S": 1.9438001810122456,
+      "S_se": 0.038580373802984444,
+      "S_lcb_99": 1.6205748099076671,
+      "S_lcb_9999": 1.5237413438268543,
+      "z_score_above_classical_2": -1.456694517133138,
+      "min_entropy_from_S_hat": 0.0,
+      "min_entropy_from_S_lcb_99": 0.0,
+      "min_entropy_from_S_lcb_9999": 0.0,
+      "circuit_info": {
+        "depth": 14,
+        "cz_depth": 2,
+        "ops": {
+          "rz": 36,
+          "sx": 19,
+          "cz": 8,
+          "xslow": 5,
+          "measure": 5,
+          "measure_2": 4,
+          "barrier": 3
+        }
+      }
+    },
+    "dyn_fast_xslow_ff": {
+      "correlators": {
+        "E00": 0.4666666666666667,
+        "E01": 0.4785992217898833,
+        "E10": 0.36699029126213595,
+        "E11": -0.36738703339882123
+      },
+      "correlator_ses": {
+        "E00": 0.02769268010847657,
+        "E01": 0.027385111708554306,
+        "E10": 0.028984731938604333,
+        "E11": 0.029150156070080188
+      },
+      "counts_per_setting": [
+        1020,
+        1028,
+        1030,
+        1018
+      ],
+      "total_shots": 4096,
+      "S": 1.679643213117507,
+      "S_se": 0.05662751238879556,
+      "S_lcb_99": 1.2225896043155302,
+      "S_lcb_9999": 1.0856632084271343,
+      "z_score_above_classical_2": -5.657263993568601,
+      "min_entropy_from_S_hat": 0.0,
+      "min_entropy_from_S_lcb_99": 0.0,
+      "min_entropy_from_S_lcb_9999": 0.0,
+      "circuit_info": {
+        "depth": 18,
+        "cz_depth": 2,
+        "ops": {
+          "rz": 36,
+          "sx": 19,
+          "cz": 8,
+          "xslow": 5,
+          "measure": 5,
+          "barrier": 4,
+          "measure_2": 4,
+          "if_else": 4
+        }
+      }
+    },
+    "unitary_chain_swap": {
+      "correlators": {
+        "E00": 0.5502846299810247,
+        "E01": 0.5372233400402414,
+        "E10": 0.5083251714005876,
+        "E11": -0.5384615384615384
+      },
+      "correlator_ses": {
+        "E00": 0.025719011972787777,
+        "E01": 0.026752293248999984,
+        "E10": 0.02695092067973505,
+        "E11": 0.026294326354553366
+      },
+      "counts_per_setting": [
+        1054,
+        994,
+        1021,
+        1027
+      ],
+      "total_shots": 4096,
+      "S": 2.134294679883392,
+      "S_se": 0.05286678063644524,
+      "S_lcb_99": 1.677170985236143,
+      "S_lcb_9999": 1.5402235926812486,
+      "z_score_above_classical_2": 2.5402469805549694,
+      "min_entropy_from_S_hat": 0.052889886702929,
+      "min_entropy_from_S_lcb_99": 0.0,
+      "min_entropy_from_S_lcb_9999": 0.0,
+      "circuit_info": {
+        "depth": 37,
+        "cz_depth": 8,
+        "ops": {
+          "rz": 60,
+          "sx": 31,
+          "cz": 12,
+          "measure": 5,
+          "barrier": 1
+        }
+      }
+    }
+  },
+  "randomness_beacon": {
+    "backend": "ibm_fez",
+    "source_mode": "dyn_fast_xslow_pf",
+    "physical_qubits": [
+      123,
+      127
+    ],
+    "chain_length_links": 8,
+    "chsh_S": 1.9438001810122456,
+    "chsh_S_se": 0.038580373802984444,
+    "chsh_S_lcb_99": 1.6205748099076671,
+    "chsh_S_3sigma_lcb": 1.8280590596032922,
+    "min_entropy_rate_hoeffding_99": 0.0,
+    "min_entropy_rate_3sigma": 0.0,
+    "min_entropy_rate_asymptotic": 0.0,
+    "bound_used_for_extraction": "Asymptotic_S_hat_demo",
+    "raw_bits_count": 8192,
+    "certified_extracted_bits": 512,
+    "certified_extracted_bytes": 64,
+    "security_eps_ext": 2.3283064365386963e-10,
+    "extracted_hex": "22feb2a769809f441499afcdd8dff05c8bff004f8f492d0efb571dcf349b47c0b0be34c6cdc79f95875581cdc05654bc98f9081c39444b310924c376b3b3192f",
+    "toeplitz_seed_sha256": "066955862ff882b8808662a2dfc5477607726c769614dcbe1d4527fb4a36c87d",
+    "raw_stats": {
+      "n_bits": 8192,
+      "fraction_ones": 0.49353,
+      "bias": -0.00647,
+      "shannon_entropy_per_bit": 0.999879,
+      "monobit_z": -1.1711,
+      "monobit_p_value": 0.24154,
+      "lag1_autocorrelation": 0.011354,
+      "runs": 4050,
+      "expected_runs": 4096.31,
+      "runs_p_value": 0.306004,
+      "byte_shannon_entropy_max8": 7.7816,
+      "sha256_preview": "1a176cf7e6342b8c563e6fbfea28404c1b981091bbddb23fe48a703001411cf3"
+    },
+    "extracted_stats": {
+      "n_bits": 512,
+      "fraction_ones": 0.501953,
+      "bias": 0.001953,
+      "shannon_entropy_per_bit": 0.999989,
+      "monobit_z": 0.0884,
+      "monobit_p_value": 0.929568,
+      "lag1_autocorrelation": 0.048924,
+      "runs": 244,
+      "expected_runs": 257.0,
+      "runs_p_value": 0.250207,
+      "byte_shannon_entropy_max8": 5.7695,
+      "sha256_preview": "ca91ba2344ee000c97a9d4f96fac135fafca6cd2ad43c6dbf90d6e179ef620b1"
+    }
+  }
+}

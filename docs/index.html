@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved ?? "light dark";
+    } catch {}
+  </script>
+  <title>FastFrame-MABK — IBM Heron r2 Dynamic Quantum Crossover</title>
+  <meta name="description" content="Constant-depth dynamic multipartite nonlocality, Nov 2026 measure_2 / xslow ablations, and Bell-witnessed Toeplitz randomness extraction on IBM's 156-qubit Heron r2 processor (ibm_fez)." />
+  <!-- OpenGraph / Facebook / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FastFrame-MABK — Constant-Depth Quantum Crossover on IBM Heron r2" />
+  <meta property="og:description" content="+21.1% estimated fidelity & 2.31× stronger ⟨X¹⁷⟩ coherence at 33 qubits (10× shallower CZ depth), M₅ = 11.641 (63.1σ > LHV), and 408-bit Bell-witnessed randomness across 145,152 hardware shots." />
+  <meta property="og:url" content="https://abubeyai.github.io/fastframe-mabk/" />
+  <meta property="og:image" content="https://abubeyai.github.io/fastframe-mabk/social_card_landscape.png" />
+  <!-- X / Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FastFrame-MABK — IBM Heron r2 (156 Qubits)" />
+  <meta name="twitter:description" content="Constant-depth measure_2 circuits beat unitary ladders at 25–33 qubits (10× shallower CZ depth, 2.31× ⟨X¹⁷⟩ coherence) in 77 s QPU time." />
+  <meta name="twitter:image" content="https://abubeyai.github.io/fastframe-mabk/social_card_landscape.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+      &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+      --bg: light-dark(#f8fafc, #0b1120);
+      --card: light-dark(#ffffff, #111827);
+      --surface: light-dark(#f1f5f9, #0f172a);
+      --border: light-dark(#cbd5e1, #1f2937);
+      --text: light-dark(#0f172a, #f8fafc);
+      --muted: light-dark(#475569, #94a3b8);
+      --c-fast: light-dark(#0891b2, #22d3ee);
+      --c-uni: light-dark(#7c3aed, #a78bfa);
+      --c-std: light-dark(#b45309, #fbbf24);
+      --c-xsl: light-dark(#be123c, #fb7185);
+      --c-ok: light-dark(#047857, #34d399);
+      --c-ff: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1rem;
+    }
+    .wrap { max-width: 1024px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-fast); }
+    h1 { font-size: clamp(1.4rem, 3.4vw, 2.05rem); line-height: 1.2; margin: 0.35rem 0 0.5rem; }
+    h2 { font-size: 1.125rem; margin: 0 0 0.35rem; }
+    p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); border-radius: 0.65rem;
+      background: var(--surface); color: var(--text); padding: 0.45rem 0.85rem;
+      font-size: 0.8rem; font-weight: 600;
+    }
+    .btn.primary { background: var(--c-fast); color: #04131c; border-color: transparent; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.85rem; }
+    .kpi .lbl { font-size: 0.75rem; color: var(--muted); }
+    .kpi .val { font-size: 1.35rem; font-weight: 800; margin: 0.15rem 0; }
+    .kpi .sub { font-size: 0.75rem; color: var(--muted); }
+    .tabs { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; }
+    .tab-panel[hidden] { display: none; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; font-size: 0.78rem; color: var(--muted); margin: 0.5rem 0 0.9rem; }
+    .swatch { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 0.35rem; }
+    .chart-box { overflow-x: auto; }
+    .chart-box svg { width: 100%; min-width: 440px; height: auto; display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 0.9rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-top: 0.9rem; }
+    .mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: 0.8rem; padding: 0.9rem; font-size: 0.85rem; }
+    .hex-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 0.65rem;
+      padding: 0.7rem; word-break: break-all; font-size: 0.78rem; margin: 0.6rem 0;
+    }
+    .bar-row { margin-bottom: 0.65rem; font-size: 0.82rem; }
+    .bar-track { height: 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); overflow: hidden; margin-top: 0.25rem; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Responsive Table (sticky + container-query stacked layout) */
+    .table-wrapper { overflow: auto; max-inline-size: 100%; max-block-size: min(440px, 75vh); container-type: inline-size; border: 1px solid var(--border); border-radius: 0.75rem; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.82rem; }
+    caption { text-align: left; font-size: 0.75rem; color: var(--muted); padding: 0.6rem 0.75rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+    thead { position: sticky; inset-block-start: 0; z-index: 1; background: var(--surface); }
+    th, td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody th { position: sticky; inset-inline-start: 0; background: var(--card); font-weight: 600; }
+    tr.highlight td, tr.highlight th { background: light-dark(#ecfeff, #082f49); }
+    @container (width < 580px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr { margin: 0.6rem; border: 1px solid var(--border); border-radius: 0.65rem; overflow: hidden; }
+      tbody th { position: sticky; inset-block-start: 0; z-index: 2; background: var(--surface); }
+      td { display: flex; justify-content: space-between; white-space: normal; }
+      td:nth-child(2)::before { content: "Strategy"; color: var(--muted); font-family: system-ui, sans-serif; }
+      td:nth-child(3)::before { content: "Depth / CZd"; color: var(--muted); font-family: system-ui, sans-serif; }
+      td:nth-child(4)::before { content: "P(0ᴺ+1ᴺ)"; color: var(--muted); font-family: system-ui, sans-serif; }
+      td:nth-child(5)::before { content: "⟨Xᴺ⟩"; color: var(--muted); font-family: system-ui, sans-serif; }
+      td:nth-child(6)::before { content: "F_est"; color: var(--muted); font-family: system-ui, sans-serif; }
+    }
+    footer { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 0.5rem 0 1.25rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <div class="kicker mono">IBM Quantum Heron r2 · ibm_fez (156 qubits) · Dec 2026</div>
+          <h1>FastFrame-MABK</h1>
+          <p>Constant-depth dynamic multipartite nonlocality, Nov 2026 <code class="mono">measure_2</code> / <code class="mono">xslow</code> ablations, and GF(2) Toeplitz certified randomness extraction across <strong>145,152 real hardware shots</strong> (77 s QPU time).</p>
+        </div>
+        <button id="theme-toggle" class="btn" type="button" aria-label="Toggle color scheme">Theme</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="lbl">Peak Mermin M₅</div><div class="val mono" style="color:var(--c-uni)">11.641</div><div class="sub">±0.121 · 63.1σ &gt; LHV</div></div>
+        <div class="kpi"><div class="lbl">N=17 (33q) Gain</div><div class="val mono" style="color:var(--c-ok)">+21.1%</div><div class="sub">F_est 0.291 vs 0.240</div></div>
+        <div class="kpi"><div class="lbl">CZ Depth (N=17)</div><div class="val mono" style="color:var(--c-fast)">2 vs 20</div><div class="sub">10× shallower dynamic</div></div>
+        <div class="kpi"><div class="lbl">CHSH Randomness</div><div class="val mono" style="color:var(--c-std)">408 bits</div><div class="sub">S = 2.155 (5.9σ &gt; 2.0)</div></div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Experiment sections">
+      <button class="btn primary" role="tab" aria-selected="true" data-tab="crossover">Scaling Crossover</button>
+      <button class="btn" role="tab" aria-selected="false" data-tab="mermin">Mermin M₅ &amp; Ablations</button>
+      <button class="btn" role="tab" aria-selected="false" data-tab="chsh">CHSH &amp; Random Beacon</button>
+      <button class="btn" role="tab" aria-selected="false" data-tab="repro">Hardware &amp; Reproduce</button>
+    </nav>
+
+    <section id="panel-crossover" class="card tab-panel" role="tabpanel">
+      <div class="header-top">
+        <div>
+          <h2>Constant-Depth Dynamic vs. Unitary GHZ Crossover (N=5 → 17)</h2>
+          <p>On heavy-hex <code class="mono">ibm_fez</code>, constant-depth <code class="mono">dyn_fast_pf</code> (<code class="mono">measure_2</code>, <code class="mono">cz_depth=2</code>) overtakes the coherent unitary ladder between N=9 and N=13, reaching 2.31× stronger macro-coherence ⟨X¹⁷⟩ at 33 physical qubits.</p>
+        </div>
+        <div style="display:flex; gap:0.4rem;">
+          <button class="btn primary metric-btn" data-metric="f_est" type="button">F_est</button>
+          <button class="btn metric-btn" data-metric="pop" type="button">P(0ᴺ+1ᴺ)</button>
+          <button class="btn metric-btn" data-metric="x" type="button">⟨Xᴺ⟩</button>
+        </div>
+      </div>
+      <div class="chart-box" id="crossover-chart" style="margin-top:0.85rem;"></div>
+      <div class="legend">
+        <span><span class="swatch" style="background:var(--c-fast)"></span>dyn_fast_pf (measure₂, d=10)</span>
+        <span><span class="swatch" style="background:var(--c-uni)"></span>unitary_chain_swap (d=36→81)</span>
+        <span><span class="swatch" style="background:var(--c-std)"></span>dyn_std_pf (measure, d=10)</span>
+        <span><span class="swatch" style="background:var(--c-xsl)"></span>dyn_fast_xslow_pf (echo, d=10)</span>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="scaling-caption" class="table-wrapper">
+        <table>
+          <caption id="scaling-caption">Measured scaling metrics on ibm_fez across N=5, 9, 13, and 17 data qubits (9 → 33 physical qubits).</caption>
+          <thead>
+            <tr><th>Size (Phys Q)</th><th>Strategy</th><th>Depth / CZd</th><th>P(0ᴺ+1ᴺ)</th><th>⟨Xᴺ⟩</th><th>F_est</th></tr>
+          </thead>
+          <tbody id="scaling-tbody" class="mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-mermin" class="card tab-panel" role="tabpanel" hidden>
+      <h2>5-Qubit Mermin–Klyshko (M₅) Nonlocality &amp; Instruction Ablation</h2>
+      <p>Exact identity <code class="mono">F_GHZ5 = ½(P(0⁵)+P(1⁵)+⟨M₅⟩/16)</code> across all 16 Pauli terms on 9 physical qubits. Thresholds: LHV ≤ 4.0 · Pauli-biseparable ≤ 8.0 · DI-biseparable ≤ 8√2 ≈ 11.314 · Quantum max = 16.0.</p>
+      <div class="chart-box" id="mermin-chart" style="margin-top:0.9rem;"></div>
+      <div class="grid-3">
+        <div class="mini-card">
+          <strong style="color:var(--c-fast)">measure₂ vs measure</strong>
+          <p style="margin-top:0.35rem;">Cutting MCM from 1,660 ns → 1,340 ns lifted M₅ by <strong>+0.828</strong> (8.207 → 9.035, <strong>4.0σ</strong>) on Run 1 and hit <strong>9.301 ± 0.144</strong> on Run 2.</p>
+        </div>
+        <div class="mini-card">
+          <strong style="color:var(--c-xsl)">xslow Echo Trade-off</strong>
+          <p style="margin-top:0.35rem;">Adding 1,000 ns <code class="mono">xslow</code> gave the highest Run 1 dynamic M₅ (<strong>9.117 ± 0.145</strong>, 7.7σ &gt; BS), while costing Z-basis population on longer chains (N=9, 13, 17).</p>
+        </div>
+        <div class="mini-card">
+          <strong style="color:var(--c-ff)">FPGA Feed-Forward Tax</strong>
+          <p style="margin-top:0.35rem;">Sequential <code class="mono">if_test</code> feed-forward vs zero-latency software Pauli-frame cost <strong>ΔM₅ = −1.000</strong> at N=5 (9.117 → 8.117) and ΔF_est = −0.112 at N=13.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-chsh" class="card tab-panel" role="tabpanel" hidden>
+      <h2>Long-Range CHSH (8 Links, Q111 ↔ Q103) &amp; Certified Random Beacon</h2>
+      <p>Interior qubits (Q109, Q107, Q105) measured in X project endpoints into a Bell pair with <strong>100% shot retention</strong> (zero post-selection). Extracted with an FFT-accelerated GF(2) Toeplitz extractor at <code class="mono">ε_ext = 2⁻³²</code>.</p>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem;">
+            <strong>CHSH Correlators (16,384 shots)</strong>
+            <span class="mono" style="color:var(--c-ok)">S = 2.1550 ± 0.0263</span>
+          </div>
+          <div id="chsh-bars"></div>
+          <div class="grid-2" style="margin-top:0.85rem; gap:0.4rem; font-size:0.8rem;">
+            <div>Above LHV (2.0): <strong class="mono" style="color:var(--c-ok)">5.9σ</strong></div>
+            <div>3σ LCB: <strong class="mono">2.0761</strong></div>
+            <div>H_min (3σ): <strong class="mono">0.0288 b/shot</strong></div>
+            <div>H_min (asymp): <strong class="mono">0.0619 b/shot</strong></div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Extracted Key (51 bytes / 408 bits)</strong>
+            <button id="copy-btn" class="btn primary" type="button">Copy Hex</button>
+          </div>
+          <div id="beacon-hex" class="hex-box mono">29ecf5501c2219325323262823d3aa9968c3d48dbdc8ea2a561f891d51c51930a41caa6795790c4e440c8ad9046ecdec7618e4</div>
+          <div style="font-size:0.78rem; color:var(--muted);" class="mono">
+            Raw (16,384 b): bias −0.0156 · H 0.9993 · runs p=0.482<br>
+            Ext (408 b): bias −0.0490 · H 0.9931 · runs p=0.162
+          </div>
+          <p style="margin-top:0.65rem; font-size:0.78rem;">
+            <strong>Caveat:</strong> Single-chip superconducting experiment — the locality loophole remains open and the extraction uses the Gaussian 3σ LCB. Suitable for research &amp; entropy augmentation, not adversarial device-independent cryptography.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-repro" class="card tab-panel" role="tabpanel" hidden>
+      <h2>Hardware Specs, Social Assets &amp; Quick Start</h2>
+      <div class="grid-2">
+        <div class="mini-card">
+          <strong>Instruction Calibration Snapshot (median)</strong>
+          <table style="margin-top:0.5rem;">
+            <thead><tr><th>Op</th><th>ibm_fez</th><th>ibm_kingston</th></tr></thead>
+            <tbody class="mono">
+              <tr><th>cz</th><td>68 ns · 0.249%</td><td>68 ns · 0.203%</td></tr>
+              <tr><th>sx / x</th><td>24 ns · 0.033%</td><td>32 ns · 0.028%</td></tr>
+              <tr><th>xslow</th><td>1000 ns · 0.033%</td><td>1000 ns · 0.028%</td></tr>
+              <tr><th>measure</th><td>1660 ns · 1.044%</td><td>2180 ns · 1.007%</td></tr>
+              <tr><th>measure_2</th><td>1340 ns · 1.434%</td><td>1380 ns · 0.952%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mini-card">
+          <strong>Run Locally with Qiskit 2.x</strong>
+          <div class="hex-box mono" style="white-space:pre-wrap;">python3 cli.py beacon --bytes 32 --format hex
+python3 cli.py qasm --n-data 9 --mode dyn_fast_pf</div>
+          <p style="font-size:0.8rem;">Download shareable charts: <a href="social_card_landscape.png" style="color:var(--c-fast)">Landscape (X/FB 1200×630)</a> · <a href="social_card_instagram.png" style="color:var(--c-fast)">Square (Instagram 1080×1080)</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      FastFrame-MABK · Built on Qiskit 2.6.3 &amp; IBM Quantum Heron r2 (<code class="mono">ibm_fez</code>) · 14 hardware jobs · 523 s / 600 s free quota left
+    </footer>
+  </main>
+
+  <script>
+    const scalingData = [
+      { N: 5,  phys: 9,  mode: "unitary_chain_swap", depth: "36 / 8",  pop: 0.8301, x: 0.7124, f_est: 0.7712 },
+      { N: 5,  phys: 9,  mode: "dyn_std_pf",         depth: "13 / 2",  pop: 0.7793, x: 0.5129, f_est: 0.6461 },
+      { N: 5,  phys: 9,  mode: "dyn_fast_pf",        depth: "13 / 2",  pop: 0.8359, x: 0.5813, f_est: 0.7086 },
+      { N: 5,  phys: 9,  mode: "dyn_fast_xslow_pf",  depth: "13 / 2",  pop: 0.7812, x: 0.5274, f_est: 0.6543 },
+      { N: 9,  phys: 17, mode: "unitary_chain_swap", depth: "49 / 12", pop: 0.6865, x: 0.4941, f_est: 0.5903 },
+      { N: 9,  phys: 17, mode: "dyn_std_pf",         depth: "10 / 2",  pop: 0.6094, x: 0.3477, f_est: 0.4785 },
+      { N: 9,  phys: 17, mode: "dyn_fast_pf",        depth: "10 / 2",  pop: 0.6719, x: 0.3906, f_est: 0.5312 },
+      { N: 9,  phys: 17, mode: "dyn_fast_xslow_pf",  depth: "10 / 2",  pop: 0.5723, x: 0.3750, f_est: 0.4736 },
+      { N: 13, phys: 25, mode: "unitary_chain_swap", depth: "65 / 16", pop: 0.5430, x: 0.2578, f_est: 0.4004 },
+      { N: 13, phys: 25, mode: "dyn_std_pf",         depth: "10 / 2",  pop: 0.5332, x: 0.2070, f_est: 0.3701 },
+      { N: 13, phys: 25, mode: "dyn_fast_pf",        depth: "10 / 2",  pop: 0.5820, x: 0.2422, f_est: 0.4121 },
+      { N: 13, phys: 25, mode: "dyn_fast_xslow_pf",  depth: "10 / 2",  pop: 0.4551, x: 0.2344, f_est: 0.3447 },
+      { N: 17, phys: 33, mode: "unitary_chain_swap", depth: "81 / 20", pop: 0.4102, x: 0.0703, f_est: 0.2402 },
+      { N: 17, phys: 33, mode: "dyn_std_pf",         depth: "10 / 2",  pop: 0.3975, x: 0.1348, f_est: 0.2661 },
+      { N: 17, phys: 33, mode: "dyn_fast_pf",        depth: "10 / 2",  pop: 0.4199, x: 0.1621, f_est: 0.2910 },
+      { N: 17, phys: 33, mode: "dyn_fast_xslow_pf",  depth: "10 / 2",  pop: 0.2773, x: 0.0957, f_est: 0.1865 },
+    ];
+    const merminData = [
+      { label: "unitary (R1)",     val: 11.641, se: 0.121, color: "var(--c-uni)" },
+      { label: "unitary (R2 CZ)",  val: 11.398, se: 0.124, color: "var(--c-uni)" },
+      { label: "dyn_fast_pf (R2)", val: 9.301,  se: 0.144, color: "var(--c-fast)" },
+      { label: "dyn_xslow (R1)",   val: 9.117,  se: 0.145, color: "var(--c-xsl)" },
+      { label: "dyn_fast_pf (R1)", val: 9.035,  se: 0.146, color: "var(--c-fast)" },
+      { label: "dyn_xslow (R2)",   val: 8.438,  se: 0.150, color: "var(--c-xsl)" },
+      { label: "dyn_std_pf (R1)",  val: 8.207,  se: 0.152, color: "var(--c-std)" },
+      { label: "dyn_xslow_ff",     val: 8.117,  se: 0.152, color: "var(--c-ff)" },
+      { label: "dyn_std_ff (R1)",  val: 7.105,  se: 0.158, color: "var(--c-ff)" },
+    ];
+    const chshCorrs = [
+      { label: "E(0,0)", val: +0.5687 },
+      { label: "E(0,1)", val: +0.5332 },
+      { label: "E(1,0)", val: +0.5070 },
+      { label: "E(1,1)", val: -0.5461 },
+    ];
+
+    // Theme toggle adhering to <meta name="color-scheme"> system-default contract
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    const osDark = matchMedia("(prefers-color-scheme: dark)");
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const rendered = metaScheme.content === "light dark" ? (osDark.matches ? "dark" : "light") : metaScheme.content;
+      const target = rendered === "dark" ? "light" : "dark";
+      const sysNow = osDark.matches ? "dark" : "light";
+      try {
+        if (target === sysNow) { localStorage.removeItem("color-scheme"); metaScheme.content = "light dark"; }
+        else { localStorage.setItem("color-scheme", target); metaScheme.content = target; }
+      } catch { metaScheme.content = target; }
+    });
+    window.addEventListener("storage", e => {
+      if (e.key === "color-scheme") metaScheme.content = e.newValue ?? "light dark";
+    });
+
+    // Tabs
+    document.querySelectorAll('[role="tab"]').forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.tab;
+        document.querySelectorAll('[role="tabpanel"]').forEach(p => p.hidden = true);
+        document.getElementById("panel-" + id).hidden = false;
+        document.querySelectorAll('[role="tab"]').forEach(b => {
+          const active = b === btn;
+          b.setAttribute("aria-selected", active);
+          b.classList.toggle("primary", active);
+        });
+      });
+    });
+
+    let activeMetric = "f_est";
+    document.querySelectorAll(".metric-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeMetric = btn.dataset.metric;
+        document.querySelectorAll(".metric-btn").forEach(b => b.classList.toggle("primary", b === btn));
+        renderCrossover();
+      });
+    });
+
+    function renderCrossover() {
+      const W = 700, H = 265, pad = { l: 48, r: 22, t: 20, b: 36 };
+      const Ns = [5, 9, 13, 17];
+      const maxY = activeMetric === "pop" ? 0.95 : 0.86;
+      const xPos = n => pad.l + ((n - 5) / 12) * (W - pad.l - pad.r);
+      const yPos = v => H - pad.b - (v / maxY) * (H - pad.t - pad.b);
+      let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+      for (let i = 0; i <= 4; i++) {
+        const v = (maxY * i) / 4, y = yPos(v);
+        svg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-width="1"/>`;
+        svg += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${v.toFixed(2)}</text>`;
+      }
+      Ns.forEach(n => svg += `<text x="${xPos(n)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="var(--muted)">N=${n} (${2*n-1}q)</text>`);
+      svg += `<rect x="${xPos(11.7)}" y="${pad.t}" width="${xPos(17) - xPos(11.7)}" height="${H - pad.t - pad.b}" fill="var(--c-fast)" opacity="0.08"/>`;
+      svg += `<text x="${xPos(14.35)}" y="${pad.t + 16}" text-anchor="middle" font-size="12" fill="var(--c-fast)">Dynamic Zone</text>`;
+      [
+        { mode: "dyn_fast_pf", color: "var(--c-fast)", dash: "" },
+        { mode: "unitary_chain_swap", color: "var(--c-uni)", dash: "6,4" },
+        { mode: "dyn_std_pf", color: "var(--c-std)", dash: "" },
+        { mode: "dyn_fast_xslow_pf", color: "var(--c-xsl)", dash: "3,3" },
+      ].forEach(s => {
+        const pts = Ns.map(n => scalingData.find(d => d.N === n && d.mode === s.mode));
+        svg += `<path d="${pts.map((p, i) => `${i ? "L" : "M"}${xPos(p.N)},${yPos(p[activeMetric])}`).join(" ")}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-dasharray="${s.dash}"/>`;
+        pts.forEach(p => svg += `<circle cx="${xPos(p.N)}" cy="${yPos(p[activeMetric])}" r="4.5" fill="${s.color}" stroke="var(--card)" stroke-width="1.5"/>`);
+      });
+      svg += `</svg>`;
+      document.getElementById("crossover-chart").innerHTML = svg;
+
+      document.getElementById("scaling-tbody").innerHTML = scalingData.map(r => {
+        const hi = r.N >= 13 && r.mode === "dyn_fast_pf" ? 'class="highlight"' : "";
+        return `<tr ${hi}><th>N=${r.N} (${r.phys}q)</th><td>${r.mode}</td><td>${r.depth}</td><td>${r.pop.toFixed(4)}</td><td>${r.x >= 0 ? "+" : ""}${r.x.toFixed(4)}</td><td>${r.f_est.toFixed(4)}</td></tr>`;
+      }).join("");
+    }
+
+    function renderMermin() {
+      const W = 700, rowH = 30, pad = { l: 165, r: 62, t: 30, b: 30 };
+      const H = pad.t + merminData.length * rowH + pad.b;
+      const xPos = v => pad.l + (v / 16) * (W - pad.l - pad.r);
+      let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+      [{ v: 4, l: "LHV 4", c: "var(--muted)" }, { v: 8, l: "BS 8", c: "var(--c-std)" }, { v: 11.314, l: "DI-BS 11.31", c: "var(--c-xsl)" }].forEach(b => {
+        const x = xPos(b.v);
+        svg += `<line x1="${x}" y1="${pad.t - 6}" x2="${x}" y2="${H - pad.b}" stroke="${b.c}" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+        svg += `<text x="${x}" y="${pad.t - 11}" text-anchor="middle" font-size="12" fill="${b.c}">${b.l}</text>`;
+      });
+      merminData.forEach((d, i) => {
+        const y = pad.t + i * rowH + 6;
+        svg += `<text x="${pad.l - 10}" y="${y + 13}" text-anchor="end" font-size="12" fill="var(--text)">${d.label}</text>`;
+        svg += `<rect x="${pad.l}" y="${y}" width="${xPos(d.val) - pad.l}" height="18" rx="4" fill="${d.color}" opacity="0.9"/>`;
+        svg += `<line x1="${xPos(d.val - d.se)}" y1="${y + 9}" x2="${xPos(d.val + d.se)}" y2="${y + 9}" stroke="var(--text)" stroke-width="1.5"/>`;
+        svg += `<text x="${xPos(d.val) + 8}" y="${y + 13}" font-size="12" font-family="monospace" fill="var(--text)">${d.val.toFixed(2)}</text>`;
+      });
+      [0, 4, 8, 12, 16].forEach(t => svg += `<text x="${xPos(t)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="var(--muted)">${t}</text>`);
+      svg += `</svg>`;
+      document.getElementById("mermin-chart").innerHTML = svg;
+    }
+
+    function renderChsh() {
+      document.getElementById("chsh-bars").innerHTML = chshCorrs.map(c => {
+        const pct = Math.min(100, (Math.abs(c.val) / 0.7071) * 100).toFixed(1);
+        const col = c.val >= 0 ? "var(--c-fast)" : "var(--c-xsl)";
+        return `<div class="bar-row"><div style="display:flex;justify-content:space-between;" class="mono"><span>${c.label}</span><span>${c.val >= 0 ? "+" : ""}${c.val.toFixed(4)}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div></div>`;
+      }).join("");
+    }
+
+    document.getElementById("copy-btn").addEventListener("click", () => {
+      const btn = document.getElementById("copy-btn");
+      navigator.clipboard?.writeText(document.getElementById("beacon-hex").textContent.trim());
+      btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = "Copy Hex", 1600);
+    });
+
+    renderCrossover(); renderMermin(); renderChsh();
+  </script>
+</body>
+</html>

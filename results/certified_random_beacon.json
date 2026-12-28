@@ -1,0 +1,52 @@
+{
+  "backend": "ibm_fez",
+  "source_mode": "unitary_chain_swap",
+  "physical_qubits": [
+    111,
+    103
+  ],
+  "chain_length_links": 8,
+  "chsh_S": 2.155039082834412,
+  "chsh_S_se": 0.026317243726622596,
+  "chsh_S_lcb_99": 1.926509159734843,
+  "chsh_S_3sigma_lcb": 2.0760873516545444,
+  "min_entropy_rate_hoeffding_99": 0.0,
+  "min_entropy_rate_3sigma": 0.028814721847045144,
+  "min_entropy_rate_asymptotic": 0.061945334895174786,
+  "bound_used_for_extraction": "Gaussian_3sigma_LCB",
+  "raw_bits_count": 16384,
+  "total_min_entropy_bits_3sigma": 472.10040274198764,
+  "certified_extracted_bits": 408,
+  "certified_extracted_bytes": 51,
+  "security_eps_ext": 2.3283064365386963e-10,
+  "extracted_hex": "29ecf5501c2219325323262823d3aa9968c3d48dbdc8ea2a561f891d51c51930a41caa6795790c4e440c8ad9046ecdec7618e4",
+  "toeplitz_seed_sha256": "4e6b33696bae5651ee879ca335f04084fb9ffbfa637f1448f16335a543c45084",
+  "raw_stats": {
+    "n_bits": 16384,
+    "fraction_ones": 0.484375,
+    "bias": -0.015625,
+    "shannon_entropy_per_bit": 0.999295,
+    "monobit_z": -4.0,
+    "monobit_p_value": 6.3e-05,
+    "lag1_autocorrelation": 0.006409,
+    "runs": 8140,
+    "expected_runs": 8185.0,
+    "runs_p_value": 0.481536,
+    "byte_shannon_entropy_max8": 7.8958,
+    "sha256_preview": "1ee6740f59c7103a317a2720c4f7897c2e06f450af65d8f13b59df9883435c9c"
+  },
+  "extracted_stats": {
+    "n_bits": 408,
+    "fraction_ones": 0.45098,
+    "bias": -0.04902,
+    "shannon_entropy_per_bit": 0.993055,
+    "monobit_z": -1.9803,
+    "monobit_p_value": 0.04767,
+    "lag1_autocorrelation": -0.061425,
+    "runs": 217,
+    "expected_runs": 203.04,
+    "runs_p_value": 0.162266,
+    "byte_shannon_entropy_max8": 5.4371,
+    "sha256_preview": "1c62cbccfdcca5721b548f5afbad866cfbfeddc786d4a2b64d5bd8f13aaaf512"
+  }
+}
